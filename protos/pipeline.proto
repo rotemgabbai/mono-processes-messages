@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package pipeline;
+
+// PipelineMessage is the envelope for every message flowing through the system.
+message PipelineMessage {
+  string id            = 1;   // unique message ID (UUID)
+  string type          = 2;   // message type, e.g. "order", "user_event"
+  bytes  payload       = 3;   // serialized inner message (any type)
+  repeated string pipeline    = 4;   // ordered step names, e.g. ["transform","validate","enrich"]
+  int32  current_step  = 5;   // index of the step to execute next
+  string source_module = 6;   // which submodule owns this message
+  int64  created_at    = 7;   // unix millis
+  map<string,string> metadata = 8;  // arbitrary key-value context
+}
